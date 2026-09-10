@@ -29,6 +29,7 @@
 *.swo
 Thumbs.db
 desktop.ini
+lighthouse-*.json
 
 # local tool state
 .claude/

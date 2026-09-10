@@ -5,7 +5,7 @@ import { researchThemes } from "@/data/research";
 import { news } from "@/data/news";
 import { teaching } from "@/data/teaching";
 import type { Locale } from "@/data/types";
-import { prioritizeHomepageNews } from "@/lib/site";
+import { prioritizeHomepageNews, staticLinkProps } from "@/lib/site";
 
 const copy = {
   zh: { label: "个人学术主页", intro: "研究复杂关系结构中的信息、决策与市场行为，面向管理与金融中的真实问题。", research: "研究方向", publications: "近期论文", teaching: "教学与学生", highlights: "学术与育人", viewResearch: "查看研究", profile: "学术简介", cv: "下载简历", allPapers: "浏览全部论文", researchTitle: "从网络结构到管理洞察", teachingTitle: "以研究训练连接学生成长", highlightsTitle: "研究与育人并行", contact: "学术合作", contactTitle: "欢迎围绕网络科学、金融科技与智能决策开展学术交流。", contactLink: "联系与合作" },
@@ -31,8 +31,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <p className="hero-intro">{tx.intro}</p>
         <p className="hero-keywords">{profile.keywords.join("  /  ")}</p>
         <div className="hero-actions">
-          <Link className="button primary" href={`/${l}/research`}>{tx.viewResearch} <span aria-hidden>→</span></Link>
-          <Link className="text-button" href={`/${l}/about`}>{tx.profile}</Link>
+          <Link {...staticLinkProps} className="button primary" href={`/${l}/research`}>{tx.viewResearch} <span aria-hidden>→</span></Link>
+          <Link {...staticLinkProps} className="text-button" href={`/${l}/about`}>{tx.profile}</Link>
           <a className="text-button" href="/cv/yongli-li-cv-2025.pdf" download>{tx.cv} <span aria-hidden>↓</span></a>
         </div>
         <p className="hero-motto">KNOWLEDGE CONNECTS A COMPLEX WORLD</p>
@@ -64,7 +64,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <h2 id="research-focus">{tx.researchTitle}</h2>
       </div>
       <div className="theme-grid">
-        {researchThemes.map((theme) => <Link href={`/${l}/research#${theme.id}`} key={theme.id} className="theme-card">
+        {researchThemes.map((theme) => <Link {...staticLinkProps} href={`/${l}/research#${theme.id}`} key={theme.id} className="theme-card">
           <span>{theme.index}</span>
           <h3>{theme.name[l]}</h3>
           <p>{theme.description[l]}</p>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternateLocalePath, filterPublications, heroVisualLabels, primaryNavigation, prioritizeHomepageNews } from "./site";
+import { alternateLocalePath, filterPublications, heroVisualLabels, primaryNavigation, prioritizeHomepageNews, staticLinkProps } from "./site";
 import { news } from "../data/news";
 
 describe("alternateLocalePath", () => {
@@ -47,5 +47,11 @@ describe("prioritizeHomepageNews", () => {
     expect(reordered.map((item) => item.category)).toEqual([
       "Publication", "Publication", "Academic Talk",
     ]);
+  });
+});
+
+describe("staticLinkProps", () => {
+  it("disables eager route prefetching for the static academic website", () => {
+    expect(staticLinkProps).toEqual({ prefetch: false });
   });
 });

@@ -167,3 +167,15 @@ a:hover { color: var(--blue); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Mobile keeps the research-map meaning while limiting paint work. */
+.orb-mobile-layer { display: none; }
+
+@media (max-width: 768px) {
+  .site-header { background: var(--warm); backdrop-filter: none; }
+  .network-field { display: none; }
+  .orb-detail-layer, .orb-bars { display: none; }
+  .orb-mobile-layer { display: block; }
+  .orb-mobile-ring { fill: none; stroke: #396a83; stroke-width: 1; opacity: .34; }
+  .orb-mobile-line { fill: none; stroke: #174f74; stroke-width: 1.2; opacity: .68; }
+}

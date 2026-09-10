@@ -15,6 +15,8 @@ export const heroVisualLabels = [
   "Complex Networks", "FinTech", "Social Network Analysis", "Risk Management", "Data Mining", "Intelligent Decision",
 ] as const;
 
+export const staticLinkProps = { prefetch: false } as const;
+
 export function alternateLocalePath(pathname: string, locale: "zh" | "en") {
   const parts = pathname.split("/").filter(Boolean);
   if (!parts.length || !["zh", "en"].includes(parts[0])) return `/${locale}`;
