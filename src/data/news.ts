@@ -1,0 +1,8 @@
+import type { Localized } from "./types";
+
+export type NewsItem = { date: string; title: Localized; category: "Publication" | "Academic Talk"; summary: Localized; source: string; url: string };
+export const news: NewsItem[] = [
+  { date: "2026-04", category: "Publication", title: { zh: "分析师报告与金融困境预测研究发表于 International Journal of Finance & Economics", en: "Two studies on analyst reports and financial distress appear in International Journal of Finance & Economics" }, summary: { zh: "两篇经 DOI 与出版社页面核验的成果，分别聚焦分析师报告收益能力与 ESG 驱动的财务困境预测。", en: "Two DOI- and publisher-verified articles examine analyst-report return power and ESG-driven financial-distress prediction." }, source: "Wiley Online Library", url: "https://doi.org/10.1002/ijfe.70018" },
+  { date: "2025-12", category: "Publication", title: { zh: "基础设施协同创新关系的动态网络研究发表于 Technovation", en: "Dynamic-network study of infrastructure collaborative innovation published in Technovation" }, summary: { zh: "研究以社会网络分析与长期专利数据考察协同创新关系的演化机制。", en: "The study uses social-network analysis and longitudinal patent data to examine collaborative-innovation relations." }, source: "ScienceDirect", url: "https://doi.org/10.1016/j.technovation.2025.103345" },
+  { date: "2024-06-04", category: "Academic Talk", title: { zh: "受邀参加辽宁工程技术大学金融学专业建设研讨会", en: "Invited to a finance-program development seminar at Liaoning Technical University" }, summary: { zh: "学校新闻网报道了围绕金融专业发展趋势、大数据分析与量化能力培养的交流。", en: "The university news report covered an exchange on finance education, data analytics, and quantitative training." }, source: "辽宁工程技术大学新闻网", url: "https://news.lntu.edu.cn/info/1005/61964.htm" },
+];

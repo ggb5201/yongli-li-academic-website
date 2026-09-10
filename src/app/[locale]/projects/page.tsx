@@ -1,0 +1,4 @@
+import { PageTitle } from "@/components/site-shell";
+import { projects } from "@/data/projects";
+import type { Locale } from "@/data/types";
+export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) { const { locale } = await params; const l = locale as Locale; const zh = l === "zh"; return <div className="content-page"><PageTitle locale={l} eyebrow="PROJECTS" title={zh ? "科研项目" : "Research Projects"} lead={zh ? "以下仅列出简历明确为主持的项目；未核验的项目编号与经费不予展示。" : "Only projects explicitly recorded as led in the CV are listed; unverified grant numbers and funding amounts are omitted."} /><div className="project-timeline">{projects.map((project) => <article key={project.period + project.title.en}><time>{project.period}</time><div><p className="category">{project.fundingAgency} · {project.type}</p><h2>{project.title[l]}</h2><p>{project.role[l]}</p></div></article>)}</div></div> }

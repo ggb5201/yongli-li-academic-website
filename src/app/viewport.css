@@ -1,0 +1,6 @@
+/* Prevent the enlarged desktop research map from creating a horizontal page scroll. */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
