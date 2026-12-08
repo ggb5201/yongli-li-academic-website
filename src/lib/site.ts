@@ -35,6 +35,9 @@ export function filterPublications<T extends { year: number; researchArea: strin
   );
 }
 
-export function prioritizeHomepageNews<T extends { category: string }>(items: T[]) {
-  return [...items].sort((a, b) => Number(b.category === "Publication") - Number(a.category === "Publication"));
+export function selectHomepageNews<T extends { category: string; date: string }>(items: T[]) {
+  const newestFirst = [...items].sort((a, b) => b.date.localeCompare(a.date));
+  const papers = newestFirst.filter((item) => item.category === "Publication").slice(0, 2);
+  const otherUpdates = newestFirst.filter((item) => item.category !== "Publication");
+  return [...papers, ...otherUpdates.slice(0, 3 - papers.length)];
 }

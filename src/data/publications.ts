@@ -4,6 +4,26 @@ const j = (id: string, year: number, authors: string, title: string, journal: st
 
 // CV records are retained as supplied. DOI and URL are deliberately omitted unless confirmed.
 export const publications: Publication[] = [
+  j(
+    "p2027-eswa-overnight-gap", 2027, "Tingxin Wen, Yifan Du, Yongli Li",
+    "Graph-as-regularizer for overnight gap prediction: an intelligent forecasting method with cross-stock networks",
+    "Expert Systems with Applications",
+    {
+      volume: "336", articleNumber: "135023", onlineDate: "2026-11-07",
+      doi: "10.1016/j.eswa.2026.135023", url: "https://doi.org/10.1016/j.eswa.2026.135023",
+      type: "journal", researchArea: "financial-risk",
+    },
+  ),
+  j(
+    "p2026-jclepro-greenwashing", 2026, "Mengyao Fu, Hailong Li, Yongli Li*, Yingzi Peng",
+    "Sustainable development performance shortfalls and corporate ESG greenwashing",
+    "Journal of Cleaner Production",
+    {
+      volume: "581", articleNumber: "149689", correspondingAuthor: true,
+      doi: "10.1016/j.jclepro.2026.149689", url: "https://doi.org/10.1016/j.jclepro.2026.149689",
+      type: "journal", researchArea: "analytics-ai",
+    },
+  ),
   j("p2026-ijfe-esg", 2026, "Jiaming Liu, Yongli Li*, Jianing Yu", "Predicting Financial Distress With ESG-Driven Deep Learning and Risk-Based Stratification", "International Journal of Finance & Economics", { volume: "31", issue: "3", pages: "3075–3097", doi: "10.1002/ijfe.70077", url: "https://doi.org/10.1002/ijfe.70077", type: "journal", selected: true, correspondingAuthor: true, researchArea: "financial-risk" }),
   j("p2026-ijfe-analyst", 2026, "Yongli Li, Baoqiang Zhan, Tianchen Wang", "The Return Power of Analyst Reports: Definition, Factor and Strategy", "International Journal of Finance & Economics", { volume: "31", issue: "2", pages: "1833–1859", doi: "10.1002/ijfe.70018", url: "https://doi.org/10.1002/ijfe.70018", type: "journal", selected: true, researchArea: "financial-risk" }),
   j("p2025-technovation", 2025, "Ruixue Zhang, Yuyan Tang, Yongli Li, Yuanxin Zhang", "What motivates the collaborative innovation relationship in infrastructure projects from dynamic network perspective", "Technovation", { volume: "148", pages: "103345", doi: "10.1016/j.technovation.2025.103345", url: "https://doi.org/10.1016/j.technovation.2025.103345", type: "journal", selected: true, researchArea: "networks" }),

@@ -4,7 +4,8 @@ export type ResearchArea = "networks" | "financial-risk" | "analytics-ai" | "dec
 
 export type Publication = {
   id: string; year: number; authors: string; title: string; journal: string; volume?: string; issue?: string;
-  pages?: string; doi?: string; url?: string; pdf?: string; type: "journal" | "policy"; selected?: boolean;
+  pages?: string; articleNumber?: string; onlineDate?: string; doi?: string; url?: string; pdf?: string;
+  type: "journal" | "policy"; selected?: boolean;
   correspondingAuthor?: boolean; researchArea: ResearchArea;
 };
 

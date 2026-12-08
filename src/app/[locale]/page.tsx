@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowLink, NetworkField, ResearchOrb } from "@/components/site-shell";
 import { profile, awards } from "@/data/profile";
 import { researchThemes } from "@/data/research";
-import { news } from "@/data/news";
+import { news, newsCategories } from "@/data/news";
 import { teaching } from "@/data/teaching";
 import type { Locale } from "@/data/types";
-import { prioritizeHomepageNews, staticLinkProps } from "@/lib/site";
+import { selectHomepageNews, staticLinkProps } from "@/lib/site";
 
 const copy = {
   zh: { label: "个人学术主页", intro: "研究复杂关系结构中的信息、决策与市场行为，面向管理与金融中的真实问题。", research: "研究方向", publications: "近期论文", teaching: "教学与学生", highlights: "学术与育人", viewResearch: "查看研究", profile: "学术简介", cv: "下载简历", allPapers: "浏览全部论文", researchTitle: "从网络结构到管理洞察", teachingTitle: "以研究训练连接学生成长", highlightsTitle: "研究与育人并行", contact: "学术合作", contactTitle: "欢迎围绕网络科学、金融科技与智能决策开展学术交流。", contactLink: "联系与合作" },
@@ -17,7 +17,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const l = locale as Locale;
   const zh = l === "zh";
   const tx = copy[l];
-  const homepageNews = prioritizeHomepageNews(news);
+  const homepageNews = selectHomepageNews(news);
 
   return <>
     <section className="hero hero-editorial">
@@ -43,13 +43,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
     <section className="section publication-led" aria-labelledby="recent-publications">
       <div className="section-heading">
         <p className="eyebrow">{tx.publications}</p>
-        <h2 id="recent-publications">{zh ? "已核验的近期研究发表" : "Verified recent research publications"}</h2>
+        <h2 id="recent-publications">{zh ? "近期论文与学术动态" : "Recent Papers & Academic Updates"}</h2>
       </div>
       <div className="news-list">
         {homepageNews.map((item) => <article className={item.category === "Publication" ? "featured-news" : ""} key={item.date + item.url}>
-          <time>{item.date}</time>
+          <time dateTime={item.date}>{item.date}</time>
           <div>
-            <p className="category">{item.category === "Publication" ? (zh ? "论文发表" : "Publication") : (zh ? "学术活动" : "Academic activity")}</p>
+            <p className="category">{newsCategories[item.category][l]}</p>
             <h3><a href={item.url} target="_blank" rel="noreferrer">{item.title[l]} <span aria-hidden>↗</span></a></h3>
             <p>{item.summary[l]}</p>
           </div>

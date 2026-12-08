@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternateLocalePath, filterPublications, heroVisualLabels, primaryNavigation, prioritizeHomepageNews, staticLinkProps } from "./site";
-import { news } from "../data/news";
+import { alternateLocalePath, filterPublications, heroVisualLabels, primaryNavigation, selectHomepageNews, staticLinkProps } from "./site";
 
 describe("alternateLocalePath", () => {
   it("keeps the route when changing from Chinese to English", () => {
@@ -41,12 +40,21 @@ describe("heroVisualLabels", () => {
   });
 });
 
-describe("prioritizeHomepageNews", () => {
-  it("places verified publications before other academic updates", () => {
-    const reordered = prioritizeHomepageNews([news[2], news[1], news[0]]);
-    expect(reordered.map((item) => item.category)).toEqual([
-      "Publication", "Publication", "Academic Talk",
-    ]);
+describe("selectHomepageNews", () => {
+  it("shows the two latest papers before the latest academic update", () => {
+    const oldTalk = { category: "Academic Talk", date: "2026-04-08" };
+    const olderPaper = { category: "Publication", date: "2026-04" };
+    const recentPaper = { category: "Publication", date: "2026-10-16" };
+    const latestPaper = { category: "Publication", date: "2026-11-07" };
+    const award = { category: "Award", date: "2026-12-02" };
+
+    expect(selectHomepageNews([oldTalk, recentPaper, award, olderPaper, latestPaper]))
+      .toEqual([latestPaper, recentPaper, award]);
+  });
+
+  it("returns the available papers when there are no other updates", () => {
+    const paper = { category: "Publication", date: "2026-11-07" };
+    expect(selectHomepageNews([paper])).toEqual([paper]);
   });
 });
 
